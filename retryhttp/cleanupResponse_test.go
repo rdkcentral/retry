@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/suite"
 	"github.com/rdkcentral/retry"
+	"github.com/stretchr/testify/suite"
 )
 
 type body struct {
