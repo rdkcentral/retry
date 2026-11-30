@@ -43,7 +43,7 @@ func (m *mockTimer) ExpectConstant(d time.Duration, times int) *mock.Call {
 		ch      = make(chan time.Time, times)
 	)
 
-	for i := 0; i < times; i++ {
+	for range times {
 		ch <- current
 		current = current.Add(d)
 	}

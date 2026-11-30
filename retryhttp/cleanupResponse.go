@@ -16,7 +16,7 @@ import (
 // to deal with.
 func CleanupResponse(a retry.Attempt[*http.Response]) {
 	if !a.Done() && a.Result != nil && a.Result.Body != nil {
-		io.Copy(io.Discard, a.Result.Body)
+		_, _ = io.Copy(io.Discard, a.Result.Body)
 		a.Result.Body.Close()
 		a.Result.Body = nil
 	}

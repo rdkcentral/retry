@@ -71,8 +71,8 @@ func (suite *ConfigSuite) TestExponential() {
 	suite.Equal(5, p.maxRetries)
 	suite.Equal(6*time.Second, p.initial)
 	suite.Zero(p.previous)
-	suite.Equal(0.1, p.jitter)
-	suite.Equal(2.0, p.multiplier)
+	suite.InDelta(0.1, p.jitter, 1e-9)
+	suite.InDelta(2.0, p.multiplier, 1e-9)
 	suite.Equal(15*time.Hour, p.maxInterval)
 
 	deadline, ok := p.ctx.Deadline()

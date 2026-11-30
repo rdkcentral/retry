@@ -43,7 +43,7 @@ func (suite *ExponentialSuite) testNextMultiplierNoJitter() {
 
 	suite.assertTestCtx(p.Context())
 
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		suite.Equal(
 			time.Duration(float64(expectedInterval)*math.Exp2(float64(i))),
 			suite.assertContinue(p.Next()),
@@ -70,7 +70,7 @@ func (suite *ExponentialSuite) testNextMultiplierWithJitter() {
 
 	suite.assertTestCtx(p.Context())
 
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		var (
 			base     = 5 * time.Second * time.Duration(math.Pow(2.0, float64(i)))
 			delta    = time.Duration(float64(base) * 0.1)
@@ -101,7 +101,7 @@ func (suite *ExponentialSuite) testNextMultiplierWithJitterAndMaxRetries() {
 		return int64(0.25 * float64(v))
 	}
 
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		var (
 			base     = 5 * time.Second * time.Duration(math.Pow(2.0, float64(i)))
 			delta    = time.Duration(float64(base) * 0.1)
@@ -135,7 +135,7 @@ func (suite *ExponentialSuite) testNextMultiplierWithJitterAndMaxInterval() {
 	}
 
 	// with 5s starting, the max will be hit in 2 iterations
-	for i := 0; i < 2; i++ {
+	for i := range 2 {
 		var (
 			base     = 5 * time.Second * time.Duration(math.Pow(2.0, float64(i)))
 			delta    = time.Duration(float64(base) * 0.1)

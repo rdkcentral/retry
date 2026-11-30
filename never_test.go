@@ -24,12 +24,12 @@ func (suite *NeverSuite) TestCancel() {
 
 	p.Cancel()
 	suite.assertStopped(p.Next())
-	suite.NotNil(p.Context().Err())
+	suite.Error(p.Context().Err())
 
 	// idempotent
 	p.Cancel()
 	suite.assertStopped(p.Next())
-	suite.NotNil(p.Context().Err())
+	suite.Error(p.Context().Err())
 }
 
 func (suite *NeverSuite) TestNext() {
