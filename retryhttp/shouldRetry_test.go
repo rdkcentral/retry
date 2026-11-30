@@ -10,8 +10,8 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/rdkcentral/retry"
 	"github.com/stretchr/testify/suite"
-	"github.com/xmidt-org/retry"
 )
 
 type NewShouldRetrySuite struct {

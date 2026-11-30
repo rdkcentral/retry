@@ -7,7 +7,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/xmidt-org/retry"
+	"github.com/rdkcentral/retry"
 )
 
 // HTTPClient is the required behavior of anything that can execute

@@ -1,7 +1,7 @@
 version = 1
 SPDX-PackageName = "retry"
 SPDX-PackageSupplier = "John Bass <john_bass2@cable.comcast.com>"
-SPDX-PackageDownloadLocation = "https://github.com/xmidt-org/retry"
+SPDX-PackageDownloadLocation = "https://github.com/rdkcentral/retry"
 
 [[annotations]]
 path = "NOTICE"

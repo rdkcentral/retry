@@ -2,12 +2,15 @@
 
 retry provides simple task retry logic.
 
-[![Build Status](https://github.com/xmidt-org/retry/workflows/CI/badge.svg)](https://github.com/xmidt-org/retry/actions)
-[![codecov.io](http://codecov.io/github/xmidt-org/retry/coverage.svg?branch=main)](http://codecov.io/github/xmidt-org/retry?branch=main)
-[![Apache V2 License](http://img.shields.io/badge/license-Apache%20V2-blue.svg)](https://github.com/xmidt-org/retry/blob/main/LICENSE)
-[![GitHub release](https://img.shields.io/github/release/xmidt-org/retry.svg)](CHANGELOG.md)
-[![PkgGoDev](https://pkg.go.dev/badge/github.com/xmidt-org/retry)](https://pkg.go.dev/github.com/xmidt-org/retry)
+[![Build Status](https://github.com/rdkcentral/retry/workflows/CI/badge.svg)](https://github.com/rdkcentral/retry/actions)
+[![Apache V2 License](http://img.shields.io/badge/license-Apache%20V2-blue.svg)](https://github.com/rdkcentral/retry/blob/main/LICENSE)
+[![GitHub release](https://img.shields.io/github/release/rdkcentral/retry.svg)](https://github.com/rdkcentral/retry/releases)
+[![PkgGoDev](https://pkg.go.dev/badge/github.com/rdkcentral/retry)](https://pkg.go.dev/github.com/rdkcentral/retry)
 
+> [!NOTE]
+> This repository moved from [xmidt-org/retry](https://github.com/xmidt-org/retry).
+> The Go module path is now `github.com/rdkcentral/retry`. To migrate, change
+> imports of `github.com/xmidt-org/retry` to `github.com/rdkcentral/retry`.
 
 ## Summary
 
@@ -26,7 +29,7 @@ By participating, you agree to this Code.
 
 ## Install
 
-go get -u github.com/xmidt-org/retry
+go get -u github.com/rdkcentral/retry
 
 ## Contributing
 

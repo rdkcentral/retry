@@ -1,4 +1,4 @@
-module github.com/xmidt-org/retry
+module github.com/rdkcentral/retry
 
 go 1.24
 

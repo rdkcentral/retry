@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/retry"
 	"github.com/stretchr/testify/suite"
-	"github.com/xmidt-org/retry"
 )
 
 var (
