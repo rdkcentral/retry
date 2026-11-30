@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/suite"
-	"github.com/xmidt-org/retry"
+	"github.com/rdkcentral/retry"
 )
 
 type NewShouldRetrySuite struct {

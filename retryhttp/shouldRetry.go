@@ -7,7 +7,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/xmidt-org/retry"
+	"github.com/rdkcentral/retry"
 )
 
 // NewShouldRetry creates a retry predicate that retries any of the given

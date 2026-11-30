@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/suite"
-	"github.com/xmidt-org/retry"
+	"github.com/rdkcentral/retry"
 )
 
 type body struct {

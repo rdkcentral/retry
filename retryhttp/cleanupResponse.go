@@ -7,7 +7,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/xmidt-org/retry"
+	"github.com/rdkcentral/retry"
 )
 
 // CleanupResponse is an OnAttempt that drains and closes the response body
