@@ -39,7 +39,7 @@ func (suite *ConstantSuite) testNextNoLimit() {
 
 	suite.assertTestCtx(p.Context())
 
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		suite.Equal(
 			5*time.Second,
 			suite.assertContinue(p.Next()),

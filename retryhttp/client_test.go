@@ -68,7 +68,7 @@ func (th *testHandler) ServeHTTP(rw http.ResponseWriter, request *http.Request) 
 		rw.WriteHeader(http.StatusServiceUnavailable)
 	}
 
-	rw.Write(testResponse)
+	_, _ = rw.Write(testResponse)
 }
 
 type ClientSuite struct {
@@ -101,14 +101,14 @@ func (suite *ClientSuite) newClient(opts ...ClientOption) *Client {
 }
 
 func (suite *ClientSuite) newTestGetRequest() *http.Request {
-	request, err := http.NewRequest("GET", suite.server.URL+"/test", nil)
+	request, err := http.NewRequest(http.MethodGet, suite.server.URL+"/test", nil)
 	suite.Require().NoError(err)
 	suite.Require().NotNil(request)
 	return request
 }
 
 func (suite *ClientSuite) newTestPutRequest() *http.Request {
-	request, err := http.NewRequest("PUT", suite.server.URL+"/test", bytes.NewReader(testBody))
+	request, err := http.NewRequest(http.MethodPut, suite.server.URL+"/test", bytes.NewReader(testBody))
 	suite.Require().NoError(err)
 	suite.Require().NotNil(request)
 	return request
@@ -120,7 +120,8 @@ func (suite *ClientSuite) assertSuccess(response *http.Response, err error) {
 	suite.Equal(http.StatusOK, response.StatusCode)
 
 	var o bytes.Buffer
-	io.Copy(&o, response.Body)
+	_, err = io.Copy(&o, response.Body)
+	suite.Require().NoError(err)
 	response.Body.Close()
 	suite.Equal(testResponse, o.Bytes())
 }
@@ -305,7 +306,7 @@ func (suite *ClientSuite) TestBodyReadableAfterDo() {
 		rw.WriteHeader(http.StatusOK)
 		rw.(http.Flusher).Flush()
 		time.Sleep(20 * time.Millisecond)
-		rw.Write(bytes.Repeat([]byte("x"), size))
+		_, _ = rw.Write(bytes.Repeat([]byte("x"), size))
 	}))
 	defer server.Close()
 
@@ -320,7 +321,7 @@ func (suite *ClientSuite) TestBodyReadableAfterDo() {
 		),
 	)
 
-	request, err := http.NewRequest("GET", server.URL+"/test", nil)
+	request, err := http.NewRequest(http.MethodGet, server.URL+"/test", nil)
 	suite.Require().NoError(err)
 
 	response, err := c.Do(request)

@@ -9,17 +9,24 @@ linters:
     - goconst
     - gosec
     - misspell
+    - modernize
+    - noctx
+    - nolintlint
     - prealloc
+    - testifylint
     - unconvert
+    - usestdlibvars
   disable:
+    # bodyclose cannot follow responses handed back to the caller (the whole
+    # point of retryhttp) and reports ~30 false positives.
     - bodyclose
-    - errcheck
-    - ineffassign
   settings:
-    errorlint:
-      errorf: false
     misspell:
       locale: US
+    testifylint:
+      disable:
+        # Flags every assert-style error check; too noisy for the value.
+        - require-error
   exclusions:
     generated: lax
     presets:
@@ -32,12 +39,16 @@ linters:
           - dupl
           - funlen
           - goconst
+          - noctx
         path: _test.go
     paths:
       - third_party$
       - builtin$
       - examples$
 formatters:
+  enable:
+    - gofmt
+    - goimports
   exclusions:
     generated: lax
     paths:
